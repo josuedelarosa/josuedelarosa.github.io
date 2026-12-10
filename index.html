@@ -351,12 +351,16 @@ a.card:hover{text-decoration:none}
 @media(max-width:760px){.cards{grid-template-columns:1fr}}
 </style>
 <section id="projects"><div class="wrap">
-  <span class="lab">Work in progress and released</span><h2>Projects</h2>
-  <div class="cards">
-    <div class="card"><h3>CaVFish-MORPH</h3><p>AI pipeline and open dataset of morphological traits for Neotropical freshwater fishes.</p><span class="st">Published</span></div>
-    <a class="card" href="https://bivl2ab.uis.edu.co/cavmorph-ai-web/" target="_blank" rel="noopener"><h3>PhenoAI (CaVMorph-AI) ↗</h3><p>Desktop application that extracts morphological traits from fish photographs. Try the web demo.</p><span class="st">Live demo</span></a>
-    <div class="card"><h3>Lung nodule anomaly detection</h3><p>One-class self-supervised model that flags malignant nodules in CT as anomalies.</p><span class="st">EMBC 2024</span></div>
-  </div>
+  <span class="lab">Current project</span><h2>Projects</h2>
+  <article class="proj">
+    <figure class="pshot"><img data-zoom src="files/cavmorph-ai-app.jpg" alt="CaVMorph-AI web app: a fish photograph with twenty numbered landmarks, and a table of anatomical measures and morphological traits for the specimen" width="2200" height="1321" loading="lazy"></figure>
+    <div class="pinfo">
+      <div class="ptop"><h3>CaVMorph-AI</h3><span class="st">Live demo</span></div>
+      <p class="pdesc">An application that measures a fish from a photograph. Choose a body profile (compressed, depressed or without caudal fin), load images from a folder, the gallery or the camera, and run the analysis. The model places the landmarks and returns the anatomical measures and morphological traits of each specimen with a confidence score, ready to export.</p>
+      <div class="pfacts"><div><b>3</b><span>body profiles</span></div><div><b>20</b><span>landmarks per fish</span></div><div><b>CSV · JSON</b><span>and annotated images</span></div></div>
+      <div class="btns"><a class="pri" href="https://bivl2ab.uis.edu.co/cavmorph-ai-web/" target="_blank" rel="noopener">Open the web demo ↗</a><a href="https://github.com/josuedelarosa/CaVMorph-AI" target="_blank" rel="noopener">GitHub ↗</a><a href="#p-sci-data">The paper →</a></div>
+    </div>
+  </article>
 </div></section>
 
 <section id="talks"><div class="wrap">
@@ -672,6 +676,7 @@ $('.pcard').forEach(function(c){tg.push(c);$('.tags span',c).forEach(function(s,
 $('#talks .tgrid .item').forEach(function(c){tg.push(c)});
 $('#contact .cright .blk').forEach(function(c){tg.push(c)});
 $('#contact .lk a').forEach(function(c){tg.push(c)});
+$('#projects .pshot, #projects .pinfo').forEach(function(c){tg.push(c)});
 tg.forEach(function(e){e.classList.add('z')});
 var cl=$('#contact .cloc')[0];if(cl)cl.classList.add('zc');
 var io=new IntersectionObserver(function(es){
@@ -723,6 +728,21 @@ if(pg&&mb){pg.classList.add('pre');
 .tbl th{font:500 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 .tbl tr.hi td{background:var(--soft);color:var(--blue);font-weight:600}
 @media(max-width:620px){.dtabs button{padding:8px 6px}.doc-close{padding:6px 10px}}
+</style>
+<style>
+.proj{margin-top:6px}
+.pshot{margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 28px 50px -30px rgba(15,76,129,.5)}
+.pshot img{display:block;width:100%;height:auto;cursor:zoom-in;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pshot:hover img{transform:scale(1.015)}
+.pinfo{margin-top:22px}
+.ptop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ptop h3{font:400 30px/1.1 var(--display);margin:0}
+.ptop .st{display:inline-block;margin:0;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--soft);padding:4px 9px;border-radius:99px}
+.pdesc{margin:12px 0 0;max-width:68ch;font-size:15.5px}
+.pfacts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:20px 0 0}
+.pfacts b{display:block;font:400 26px/1 var(--display);color:var(--blue)}
+.pfacts span{display:block;margin-top:5px;font-size:12px;color:var(--mute)}
+@media(max-width:620px){.pfacts{gap:12px 24px}.ptop h3{font-size:26px}}
 </style>
 </body>
 </html>
