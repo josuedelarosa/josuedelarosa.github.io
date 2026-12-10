@@ -314,22 +314,26 @@ header nav a.on{color:var(--blue)}header nav a.on::after{transform:scaleX(1)}
 </style>
 <section id="papers"><div class="wrap">
   <span class="lab">Peer-reviewed</span><h2>Publications</h2>
-  <div class="pgrid">
-    <article class="pcard" id="p-sci-data" tabindex="0" role="button" aria-label="Open details: Morphological trait dataset for Neotropical freshwater fishes powered by artificial intelligence">
-      <div class="ph"><span class="yr">2026</span><span class="lab">Scientific Data 13</span></div>
-      <h3>Morphological trait dataset for Neotropical freshwater fishes powered by artificial intelligence</h3>
-      <p class="au">Poveda-Cuellar J.L., <strong>Rodriguez de la Rosa J.</strong>, Martínez-Carrillo F., García-Melo J.E., García-Melo L.J., Marchant S., Reu B.</p>
-      <p class="brief">13 morphological traits for 526 species, measured automatically from field photographs with a Vision Transformer.</p>
-      <div class="tags"><span>Dataset</span><span>Keypoints</span><span>ViTPose</span></div>
-      <div class="pf"><span class="go">Details <i>→</i></span><a href="https://www.nature.com/articles/s41597-026-08706-x" target="_blank" rel="noopener">Article ↗</a></div>
+  <div class="plist">
+    <article class="pcard" id="p-sci-data" tabindex="0" role="button" aria-label="Open summary: Morphological trait dataset for Neotropical freshwater fishes powered by artificial intelligence">
+      <figure class="pfig"><img src="files/sd-fig2.jpg" alt="Three-stage pipeline: keypoint detection with a ViTPose backbone, morphometric validation with PhenoLoss, and assembly of the trait dataset" width="1500" height="820" loading="lazy"></figure>
+      <div class="pb">
+        <div class="ph"><span class="yr">2026</span><span class="lab">Scientific Data 13</span></div>
+        <h3>Morphological trait dataset for Neotropical freshwater fishes powered by artificial intelligence</h3>
+        <p class="au">Poveda-Cuellar J.L., <strong>Rodriguez de la Rosa J.</strong>, Martínez-Carrillo F., García-Melo J.E., García-Melo L.J., Marchant S., Reu B.</p>
+        <p class="brief">13 morphological traits for 526 species, measured automatically from field photographs with a Vision Transformer.</p>
+        <div class="btns"><a class="pri" href="#p-sci-data">Summary →</a><a href="#p-sci-video">Video ▶</a><a href="https://www.nature.com/articles/s41597-026-08706-x" target="_blank" rel="noopener">Article ↗</a><a href="files/scientific-data-2026-cavfish-morph.pdf" target="_blank" rel="noopener">PDF</a><a href="https://github.com/josuedelarosa/CaVMorph-AI" target="_blank" rel="noopener">GitHub ↗</a><a href="https://doi.org/10.7910/DVN/9YN5AQ" target="_blank" rel="noopener">Dataset ↗</a></div>
+      </div>
     </article>
-    <article class="pcard" id="p-embc" tabindex="0" role="button" aria-label="Open details: An Anomaly Self-Supervised Representation to Classify Malignant Lung Nodules">
-      <div class="ph"><span class="yr">2024</span><span class="lab">IEEE EMBC</span></div>
-      <h3>An Anomaly Self-Supervised Representation to Classify Malignant Lung Nodules</h3>
-      <p class="au"><strong>Rodríguez J.</strong>, Moreno A., Martínez F.</p>
-      <p class="brief">A one-class model trained only on benign nodules flags malignant ones in CT as anomalies.</p>
-      <div class="tags"><span>Lung CT</span><span>One-class</span><span>Self-supervised</span></div>
-      <div class="pf"><span class="go">Details <i>→</i></span><a href="https://doi.org/10.1109/EMBC53108.2024.10782894" target="_blank" rel="noopener">DOI ↗</a></div>
+    <article class="pcard" id="p-embc" tabindex="0" role="button" aria-label="Open summary: An Anomaly Self-Supervised Representation to Classify Malignant Lung Nodules">
+      <figure class="pfig"><img src="files/embc-fig1-pipeline.jpg" alt="Attention auto-encoder pipeline: channel and spatial attention modules, reconstruction of the nodule and the error distribution used to flag malignant nodules" width="1800" height="714" loading="lazy"></figure>
+      <div class="pb">
+        <div class="ph"><span class="yr">2024</span><span class="lab">IEEE EMBC</span></div>
+        <h3>An Anomaly Self-Supervised Representation to Classify Malignant Lung Nodules</h3>
+        <p class="au"><strong>Rodríguez J.</strong>, Moreno A., Martínez F.</p>
+        <p class="brief">A one-class model trained only on benign nodules flags malignant ones in CT as anomalies.</p>
+        <div class="btns"><a class="pri" href="#p-embc">Summary →</a><a href="https://ieeexplore.ieee.org/abstract/document/10782894/" target="_blank" rel="noopener">IEEE Xplore ↗</a><a href="https://doi.org/10.1109/EMBC53108.2024.10782894" target="_blank" rel="noopener">DOI ↗</a><a href="files/embc-2024-anomaly-ssl-author-version.pdf" target="_blank" rel="noopener">PDF · author version</a><a href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener">Poster (PDF)</a></div>
+      </div>
     </article>
   </div>
   <p class="more">Full list and citation counts on <a href="https://scholar.google.com/citations?user=c8tlRCkAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></p>
@@ -424,97 +428,79 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font:400 12px var(--
   btn.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 })();
 </script>
-<section class="doc" id="d-sci" hidden role="dialog" aria-modal="true" aria-label="Scientific Data · 2026">
-  <div class="doc-bar"><div class="wrap wide"><button class="doc-close" type="button">← Publications</button><span class="lab">Scientific Data · 2026</span><span class="esc lab">Esc to close</span></div></div>
-  <div class="wrap wide doc-body"><article class="pub">
-    <div class="pub-h"><span class="when">2026</span><div>
-      <h3>Morphological trait dataset for Neotropical freshwater fishes powered by artificial intelligence</h3>
-      <p class="au">Poveda-Cuellar J.L., <strong>Rodriguez de la Rosa J.</strong>, Martínez-Carrillo F., García-Melo J.E., García-Melo L.J., Marchant S., Reu B.</p>
-      <p class="ve"><em>Scientific Data</em> 13 · doi:10.1038/s41597-026-08706-x</p>
-    </div></div>
-    <p class="txt">Thirteen morphological traits for Neotropical freshwater fishes, measured automatically from field photographs of live specimens by a Vision Transformer (ViTPose) trained with a phenotype-aware loss. Scroll to follow the work.</p>
-    <div class="story" id="story">
-      <div class="stage" aria-live="polite">
-        <figure class="sl on"><img data-zoom src="files/sd-fig1.jpg" alt="Fish photograph with twenty numbered keypoints and distances, above a table of the thirteen morphological traits and their formulas" width="1500" height="1442"></figure>
-        <figure class="sl"><img data-zoom src="files/sd-fig2.jpg" alt="Diagram of the three-stage pipeline: keypoint detection with ViTPose, morphometric validation, and assembly of the trait dataset" width="1500" height="820" loading="lazy"></figure>
-        <figure class="sl"><div class="chart" data-chart="pheno"></div></figure>
-        <figure class="sl"><img data-zoom src="files/sd-fig4.jpg" alt="Charts comparing in-distribution and zero-shot performance for each morphological trait" width="1500" height="1181" loading="lazy"></figure>
-        <div class="dots" role="tablist" aria-label="Story steps"><button aria-label="Step 1"></button><button aria-label="Step 2"></button><button aria-label="Step 3"></button><button aria-label="Step 4"></button></div>
-      </div>
-      <ol class="steps">
-        <li class="step on"><span class="lab">01 · Measure</span><h4>Twenty keypoints, thirteen traits</h4>
-          <p>A live fish photographed in the field becomes twenty landmarks. The distances between them give 13 ratios tied to swimming, feeding or vision.</p>
-          <div class="facts"><div class="fact"><b data-count="2910">2,910</b><span>records of individual fish</span></div><div class="fact"><b data-count="526">526</b><span>species</span></div><div class="fact"><b data-count="13">13</b><span>morphological traits</span></div><div class="fact"><b data-count="31" data-suf="%">31%</b><span>of Colombian Andes fish diversity</span></div></div></li>
-        <li class="step"><span class="lab">02 · Pipeline</span><h4>Detect, validate, assemble</h4>
-          <p>A Vision Transformer finds the keypoints, the measurements are validated against expert annotations, and the dataset is assembled after expert review.</p></li>
-        <li class="step"><span class="lab">03 · PhenoLoss</span><h4>A loss that knows what it measures</h4>
-          <p>Training with a phenotype-aware loss helps most where keypoints are hardest: in fish without a visible caudal fin, trait error falls and agreement rises. Switch the metric on the chart.</p>
-          <div class="facts one"><div class="fact"><b data-count="49" data-suf="%">49%</b><span>lower RMSE on fish without a visible caudal fin (129.6 to 65.9 px)</span></div></div></li>
-        <li class="step"><span class="lab">04 · Unseen species</span><h4>Does it generalise?</h4>
-          <p>Each trait on species seen in training, compared with species the model never saw. Body length, depth and head depth held up best; dorsal-fin and jaw length lost the most.</p></li>
-      </ol>
-    </div>
-    <p class="credit">Figures 1, 2 and 4 are from the article, © the authors, CC BY-NC-ND 4.0. Click a figure to enlarge. The PhenoLoss chart redraws values from the article's Figure 3.</p>
-    <div class="btns"><a href="https://www.nature.com/articles/s41597-026-08706-x" target="_blank" rel="noopener">Article ↗</a><a href="files/scientific-data-2026-cavfish-morph.pdf" target="_blank" rel="noopener">PDF</a><a href="https://doi.org/10.7910/DVN/9YN5AQ" target="_blank" rel="noopener">Dataset and code ↗</a><a href="https://bivl2ab.uis.edu.co/cavmorph-ai-web/" target="_blank" rel="noopener">Web demo ↗</a></div>
+<section class="doc" id="d-pubs" hidden role="dialog" aria-modal="true" aria-label="Publications">
+  <div class="doc-bar"><div class="wrap"><button class="doc-close" type="button">← Publications</button><span class="dtabs"><button type="button" data-go="s-cavmorph">CaVFish-MORPH</button><button type="button" data-go="s-embc">EMBC 2024</button></span><span class="esc lab">Esc to close</span></div></div>
+  <div class="wrap doc-body">
+
+  <article class="pub" id="s-cavmorph">
+    <span class="lab">Scientific Data · 2026</span>
+    <h3 class="dh">Morphological trait dataset for Neotropical freshwater fishes powered by artificial intelligence</h3>
+    <p class="au">Poveda-Cuellar J.L., <strong>Rodriguez de la Rosa J.</strong>, Martínez-Carrillo F., García-Melo J.E., García-Melo L.J., Marchant S., Reu B.</p>
+    <p class="ve"><em>Scientific Data</em> 13 · doi:10.1038/s41597-026-08706-x</p>
+    <figure class="vid" id="s-video"><video controls preload="metadata" playsinline poster="files/cavmorph-video-poster.jpg"><source src="files/cavmorph-ai-video.mp4" type="video/mp4"></video><figcaption>Video summary of the paper (50 s, with audio).</figcaption></figure>
+    <p class="txt">Thirteen morphological traits for Neotropical freshwater fishes, measured automatically from field photographs of live specimens by a Vision Transformer (ViTPose) trained with a phenotype-aware loss.</p>
+    <div class="facts"><div class="fact"><b>2,910</b><span>records of individual fish</span></div><div class="fact"><b>526</b><span>species</span></div><div class="fact"><b>13</b><span>morphological traits</span></div><div class="fact"><b>31%</b><span>of Colombian Andes fish diversity</span></div></div>
+
+    <h4>Pipeline</h4>
+    <p class="txt">A Vision Transformer finds the keypoints, the measurements are validated against expert annotations, and the dataset is assembled after expert review.</p>
+    <figure class="df"><img data-zoom src="files/sd-fig2.jpg" alt="Diagram of the three-stage pipeline: keypoint detection with ViTPose, morphometric validation, and assembly of the trait dataset" width="1500" height="820" loading="lazy"></figure>
+
+    <h4>Twenty keypoints, thirteen traits</h4>
+    <p class="txt">A live fish photographed in the field becomes twenty landmarks. The distances between them give 13 ratios tied to swimming, feeding or vision.</p>
+    <figure class="df"><img data-zoom src="files/sd-fig1.jpg" alt="Fish photograph with twenty numbered keypoints and distances, above a table of the thirteen morphological traits and their formulas" width="1500" height="1442" loading="lazy"></figure>
+
+    <h4>A loss that knows what it measures</h4>
+    <p class="txt">Training with a phenotype-aware loss (PhenoLoss) helps most where keypoints are hardest: in fish without a visible caudal fin, RMSE falls by 49% (129.6 to 65.9 px) and agreement rises.</p>
+    <div class="tw"><table class="tbl"><thead><tr><th>Fish group</th><th>PCK %</th><th>PMP %</th><th>R²</th><th>RMSE px</th></tr></thead><tbody>
+      <tr><td>Compressed</td><td>98.7 → 99</td><td>70.5 → 71.4</td><td>0.88 → 0.89</td><td>102.5 → 96.4</td></tr>
+      <tr class="hi"><td>Compressed, no caudal fin</td><td>83.1 → 96.3</td><td>44.4 → 51.1</td><td>0.58 → 0.80</td><td>129.6 → 65.9</td></tr>
+      <tr><td>Depressed</td><td>97.3 → 99.3</td><td>62.5 → 67</td><td>0.93 → 0.96</td><td>82.1 → 55.5</td></tr></tbody></table></div>
+    <p class="credit">Baseline → PhenoLoss. Values redrawn from the article's Figure 3. PCK and PMP: higher is better. RMSE: lower is better.</p>
+
+    <h4>Does it generalise?</h4>
+    <p class="txt">Each trait on species seen in training, compared with species the model never saw. Body length, depth and head depth held up best; dorsal-fin and jaw length lost the most.</p>
+    <figure class="df"><img data-zoom src="files/sd-fig4.jpg" alt="Charts comparing in-distribution and zero-shot performance for each morphological trait" width="1500" height="820" loading="lazy"></figure>
+
+    <p class="credit">Figures 1, 2 and 4 are from the article, © the authors, CC BY-NC-ND 4.0. Click a figure to enlarge.</p>
+    <div class="btns"><a href="https://www.nature.com/articles/s41597-026-08706-x" target="_blank" rel="noopener">Article ↗</a><a href="files/scientific-data-2026-cavfish-morph.pdf" target="_blank" rel="noopener">PDF</a><a href="https://github.com/josuedelarosa/CaVMorph-AI" target="_blank" rel="noopener">GitHub ↗</a><a href="https://doi.org/10.7910/DVN/9YN5AQ" target="_blank" rel="noopener">Dataset ↗</a><a href="https://bivl2ab.uis.edu.co/cavmorph-ai-web/" target="_blank" rel="noopener">Web demo ↗</a></div>
     <p class="rel">Presented at: <a href="#t-imageomics">Imageomics 2026</a><a href="#t-brasil">Brazil 2026</a><a href="#t-ictio">Ictiología 2026</a><a href="#t-phenoai">PhenoAI talk</a></p>
-  </article></div>
-</section>
-<section class="doc" id="d-embc" hidden role="dialog" aria-modal="true" aria-label="IEEE EMBC · 2024">
-  <div class="doc-bar"><div class="wrap wide"><button class="doc-close" type="button">← Publications</button><span class="lab">IEEE EMBC · 2024</span><span class="esc lab">Esc to close</span></div></div>
-  <div class="wrap wide doc-body"><article class="pub">
-    <div class="pub-h"><span class="when">2024</span><div>
-      <h3>An Anomaly Self-Supervised Representation to Classify Malignant Lung Nodules</h3>
-      <p class="au"><strong>Rodríguez J.</strong>, Moreno A., Martínez F.</p>
-      <p class="ve">46th Annual International Conference of the IEEE EMBC · pp. 1–4 · doi:10.1109/EMBC53108.2024.10782894</p>
-    </div></div>
+  </article>
+
+  <article class="pub" id="s-embc">
+    <span class="lab">IEEE EMBC · 2024</span>
+    <h3 class="dh">An Anomaly Self-Supervised Representation to Classify Malignant Lung Nodules</h3>
+    <p class="au"><strong>Rodríguez J.</strong>, Moreno A., Martínez F.</p>
+    <p class="ve">46th Annual International Conference of the IEEE EMBC · pp. 1–4 · doi:10.1109/EMBC53108.2024.10782894</p>
     <p class="txt">Fewer than 10% of lung nodules are malignant, so a balanced supervised classifier is unrealistic. This model learns only from benign nodules: an attention auto-encoder reconstructs them well, and nodules it reconstructs poorly are flagged as malignant.</p>
-    <div class="panel"><div class="chart" data-chart="embc"></div></div>
-    <p class="credit">Charts redraw values from Tables I and II of the paper (LIDC-IDRI, 511 nodules).</p>
-    <div class="btns"><a href="https://ieeexplore.ieee.org/abstract/document/10782894/" target="_blank" rel="noopener">Article (IEEE) ↗</a><a href="https://doi.org/10.1109/EMBC53108.2024.10782894" target="_blank" rel="noopener">DOI ↗</a><a href="files/embc-2024-anomaly-ssl-author-version.pdf" target="_blank" rel="noopener">Accepted manuscript (PDF)</a><a href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener">Follow-up poster (PDF)</a></div>
+
+    <h4>Pipeline</h4>
+    <figure class="df"><img data-zoom src="files/embc-fig1-pipeline.jpg" alt="Attention auto-encoder pipeline: channel and spatial attention modules, reconstruction of the nodule and the error distribution used to flag malignant nodules" width="1800" height="714" loading="lazy"></figure>
+    <p class="txt">The auto-encoder is trained only on benign nodule patches of 32 × 32 pixels. A convolutional block attention module (channel attention, then spatial attention) at every down- and up-sampling step helps it encode texture and shape. At test time, a malignant nodule reconstructs badly, and a threshold on the error flags it as an anomaly. The learned embeddings were also tested with an Isolation Forest and a one-class SVM.</p>
+
+    <h4>Results on LIDC-IDRI</h4>
+    <p class="txt">511 nodules (those rated by at least three radiologists, above 3 mm, excluding the indeterminate class 3), with an 80/20 train-test split. Reconstruction error with MSE worked best, reaching 93.20% AUC; the one-class classifiers on embeddings reached about 72%.</p>
+    <div class="tw"><table class="tbl"><caption>Table I · Ablation (%)</caption><thead><tr><th>Model</th><th>Acc</th><th>Prec</th><th>Sens</th><th>F1</th><th>AUC</th></tr></thead><tbody>
+      <tr class="hi"><td>MSE-based</td><td>85.00</td><td>96.50</td><td>82.90</td><td>89.20</td><td>93.20</td></tr>
+      <tr><td>PSNR-based</td><td>80.09</td><td>79.43</td><td>94.91</td><td>86.48</td><td>93.20</td></tr>
+      <tr><td>SSIM-based</td><td>82.70</td><td>79.40</td><td>92.60</td><td>85.60</td><td>93.00</td></tr>
+      <tr><td>One-class SVM</td><td>74.09</td><td>80.88</td><td>78.01</td><td>79.42</td><td>72.55</td></tr>
+      <tr><td>Isolation forest</td><td>69.55</td><td>86.27</td><td>62.41</td><td>72.42</td><td>72.34</td></tr></tbody></table></div>
+    <div class="tw"><table class="tbl"><caption>Table II · State of the art (%)</caption><thead><tr><th>Model</th><th>Acc</th><th>Prec</th><th>Sens</th><th>AUC</th></tr></thead><tbody>
+      <tr><td>ADGAN</td><td>92.8</td><td>89.2</td><td>95.1</td><td>96.3</td></tr>
+      <tr><td>MD-GAN</td><td>95.3</td><td>–</td><td>94.2</td><td>94.3</td></tr>
+      <tr><td>Radiomics k-means</td><td>90.6</td><td>84.3</td><td>80.0</td><td>81.6</td></tr>
+      <tr><td>Semi-supervised RF</td><td>91.3</td><td>90.1</td><td>97.2</td><td>96.4</td></tr>
+      <tr class="hi"><td>Proposed approach (self-supervised)</td><td>85.0</td><td>96.5</td><td>82.9</td><td>93.20</td></tr></tbody></table></div>
+    <p class="credit">Figure 1 and the tables are from the author's version of the paper. © 2024 IEEE. Personal use of this material is permitted. Click the figure to enlarge.</p>
+    <div class="btns"><a href="https://ieeexplore.ieee.org/abstract/document/10782894/" target="_blank" rel="noopener">IEEE Xplore ↗</a><a href="https://doi.org/10.1109/EMBC53108.2024.10782894" target="_blank" rel="noopener">DOI ↗</a><a href="files/embc-2024-anomaly-ssl-author-version.pdf" target="_blank" rel="noopener">PDF · author version</a><a href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener">Follow-up poster (PDF)</a></div>
     <p class="rel">Presented at: <a href="#t-embc">EMBC 2024, Orlando</a> <span>·</span> Extended in: <a href="#t-paris">Paris poster, 2024</a></p>
-  </article></div>
+  </article>
+
+  </div>
 </section>
 <div id="lb" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
 <script>
 (function(){
-  var C={
-    pheno:{sets:{All:{series:[{n:'Baseline',c:'#b4c4d8'},{n:'PhenoLoss',c:'#0f4c81'}],groups:['Compressed','Compressed, no caudal fin','Depressed'],
-      metrics:{
-        'PCK %':{max:100,v:[[98.7,83.1,97.3],[99,96.3,99.3]],note:'Percentage of correct keypoints. Higher is better.'},
-        'PMP %':{max:100,v:[[70.5,44.4,62.5],[71.4,51.1,67]],note:'Percentage of measured phenotype within tolerance. Higher is better.'},
-        'R²':{max:1,v:[[0.88,0.58,0.93],[0.89,0.80,0.96]],note:'Agreement between reference and predicted traits. Higher is better.'},
-        'RMSE px':{max:140,v:[[102.46,129.55,82.07],[96.4,65.92,55.54]],note:'Trait error in pixels. Lower is better.'}}}}},
-    embc:{sets:{
-      'Ablation':{series:[{n:'',c:'#b4c4d8'}],hi:0,groups:['MSE-based (proposed)','PSNR-based','SSIM-based','One-class SVM','Isolation forest'],
-        metrics:{AUC:{max:100,v:[[93.2,93.2,93.0,72.55,72.34]]},Precision:{max:100,v:[[96.5,79.43,79.4,80.88,86.27]]},Sensitivity:{max:100,v:[[82.9,94.91,92.6,78.01,62.41]]},Accuracy:{max:100,v:[[85,80.09,82.7,74.09,69.55]]},F1:{max:100,v:[[89.2,86.48,85.6,79.42,72.42]]}},
-        note:'Table I: ablation on LIDC-IDRI. Values in %.'},
-      'State of the art':{series:[{n:'',c:'#b4c4d8'}],hi:4,groups:['ADGAN','MD-GAN','Radiomics k-means','Semi-supervised RF','Proposed approach'],
-        metrics:{AUC:{max:100,v:[[96.3,94.3,81.6,96.4,93.2]]},Precision:{max:100,v:[[89.2,null,84.3,90.1,96.5]]},Sensitivity:{max:100,v:[[95.1,94.2,80.0,97.2,82.9]]},Accuracy:{max:100,v:[[92.8,95.3,90.6,91.3,85.0]]}},
-        note:'Table II: comparison with other methods. Values in %. The proposed approach is fully self-supervised; the semi-supervised row also uses labels.'}}}
-  };
-  function chart(el,cfg){
-    var sets=Object.keys(cfg.sets),ds=sets[0],mk=null;
-    function html(){
-      var s=cfg.sets[ds],ms=Object.keys(s.metrics);if(!s.metrics[mk])mk=ms[0];
-      var out='';
-      if(sets.length>1)out+='<div class="seg" data-k="s"><span class="lbl">Compare</span>'+sets.map(function(k){return '<button aria-pressed="'+(k===ds)+'" data-v="'+k+'">'+k+'</button>'}).join('')+'</div>';
-      out+='<div class="seg" data-k="m"><span class="lbl">Metric</span>'+ms.map(function(k){return '<button aria-pressed="'+(k===mk)+'" data-v="'+k+'">'+k+'</button>'}).join('')+'</div>';
-      if(s.series.length>1)out+='<div class="leg">'+s.series.map(function(x){return '<span><i style="background:'+x.c+'"></i>'+x.n+'</span>'}).join('')+'</div>';
-      var m=s.metrics[mk];
-      out+=s.groups.map(function(g,gi){
-        return '<div class="grp"><div class="gl">'+g+'</div><div>'+s.series.map(function(x,si){
-          var v=m.v[si][gi],col=(s.hi!=null)?(gi===s.hi?'#0f4c81':x.c):x.c;
-          return '<div class="br"><span class="tr"><i data-w="'+(v==null?0:Math.min(100,v/m.max*100))+'" style="background:'+col+'"></i></span><b>'+(v==null?'n/a':v)+'</b></div>';
-        }).join('')+'</div></div>';
-      }).join('');
-      out+='<p class="cnote">'+(m.note||s.note||'')+(m.note&&s.note?' '+s.note:'')+'</p>';
-      el.innerHTML=out;
-      requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(el.querySelectorAll('i[data-w]'),function(b){b.style.width=b.dataset.w+'%'})})});
-      [].forEach.call(el.querySelectorAll('.seg button'),function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.k;if(k==='s'){ds=b.dataset.v}else{mk=b.dataset.v}html()})});
-    }
-    html();el._replay=html;
-  }
-  [].forEach.call(document.querySelectorAll('[data-chart]'),function(el){chart(el,C[el.dataset.chart])});
   [].forEach.call(document.querySelectorAll('[data-tabs]'),function(box){
     var tabs=[].slice.call(box.querySelectorAll('[role=tab]')),panels=[].slice.call(box.querySelectorAll('[role=tabpanel]'));
     tabs.forEach(function(t,i){t.addEventListener('click',function(){
@@ -547,14 +533,6 @@ function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,t=+el.dataset.count,s=el.dataset.suf||'';
  if(reduce){el.textContent=fmt(t)+s;return}var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/1300),v=Math.round(t*(1-Math.pow(1-k,3)));el.textContent=fmt(v)+s;if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
 [].forEach.call(document.querySelectorAll('[data-count]'),function(el){cio.observe(el)});
-/* story */
-var steps=[].slice.call(document.querySelectorAll('.step')),slides=[].slice.call(document.querySelectorAll('.sl')),dots=[].slice.call(document.querySelectorAll('.dots button')),cur=-1;
-function go(i){if(i===cur)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)});slides.forEach(function(s,j){s.classList.toggle('on',j===i)});dots.forEach(function(s,j){s.classList.toggle('on',j===i)});
- var ch=slides[i].querySelector('[data-chart]');if(ch&&ch._replay)ch._replay()}
-var mob=matchMedia('(max-width:860px)');
-dots.forEach(function(d,i){d.addEventListener('click',function(){steps[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:mob.matches?'start':'center'})})});
-var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go(steps.indexOf(e.target))})},{rootMargin:mob.matches?'-62% 0px -22% 0px':'-42% 0px -42% 0px'});
-steps.forEach(function(s){sio.observe(s)});go(0);
 /* chart replay + reveal */
 var ceo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ceo.unobserve(e.target);if(e.target._replay)e.target._replay()}})},{threshold:.3});
 [].forEach.call(document.querySelectorAll('[data-chart="embc"]'),function(el){ceo.observe(el)});
@@ -582,13 +560,15 @@ items.forEach(function(it){function on(){hl(it.dataset.pin)}function off(){hl(nu
 </script>
 <script>
 (function(){
-var map={'p-sci-data':'d-sci','p-embc':'d-embc'},open=null,last=null;
-function openDoc(id,push){var d=document.getElementById(map[id]);if(!d)return;if(open)closeDoc(true);last=document.activeElement;
+var map={'p-sci-data':'s-cavmorph','p-sci-video':'s-video','p-embc':'s-embc'},open=null,last=null,doc=document.getElementById('d-pubs');
+function openDoc(id,push){var d=doc;if(!d||!map[id])return;if(open)closeDoc(true);last=document.activeElement;
  d.hidden=false;d.scrollTop=0;document.body.style.overflow='hidden';open=d;
  requestAnimationFrame(function(){d.classList.add('in');d.querySelector('.doc-close').focus({preventScroll:true})});
- [].forEach.call(d.querySelectorAll('[data-chart="embc"]'),function(c){if(c._replay)setTimeout(c._replay,350)});
+ setTimeout(function(){goTo(map[id])},40);
  if(push!==false)history.replaceState(null,'','#'+id)}
-function closeDoc(quiet){if(!open)return;var d=open;open=null;d.classList.remove('in');document.body.style.overflow='';
+function goTo(k){var t=document.getElementById(k);if(!t||!doc)return;doc.scrollTop=k==='s-cavmorph'?0:t.getBoundingClientRect().top-doc.getBoundingClientRect().top+doc.scrollTop-70}
+[].forEach.call(document.querySelectorAll('.dtabs [data-go]'),function(b){b.addEventListener('click',function(){goTo(b.dataset.go)})});
+function closeDoc(quiet){if(!open)return;var d=open;var vv=d.querySelector('video');if(vv)vv.pause();open=null;d.classList.remove('in');document.body.style.overflow='';
  setTimeout(function(){d.hidden=true},300);if(!quiet){history.replaceState(null,'',location.pathname+location.search);if(last&&last.focus)last.focus({preventScroll:true})}}
 [].forEach.call(document.querySelectorAll('.pcard'),function(c){
  c.addEventListener('click',function(e){if(e.target.closest('a'))return;openDoc(c.id)});
@@ -681,5 +661,38 @@ if(pg&&mb){pg.classList.add('pre');
   },{threshold:.4}).observe(mb)}
 })();
 </script>
+<style>
+/* publications: single column list + one scrollable page */
+.plist{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.plist .pcard{padding:0;overflow:hidden}
+.plist .pfig{margin:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 18px}
+.plist .pfig img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}
+.plist .pb{padding:22px 24px 24px}
+.plist .pcard h3{margin-top:14px}
+.plist .btns{margin-top:18px}
+.btns a.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btns a.pri:hover{background:#0c3d69;color:#fff}
+.doc{padding:0}
+.dtabs{display:flex;gap:4px}
+.dtabs button{font:500 12px var(--mono);cursor:pointer;background:none;border:0;color:var(--mute);padding:8px 12px;border-bottom:2px solid transparent}
+.dtabs button:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.doc .wrap{max-width:820px}
+.doc .pub{padding:34px 0 40px;border-top:1px solid var(--line);scroll-margin-top:70px}.doc .pub:first-of-type{border-top:0;padding-top:4px}
+.doc .dh{font:400 clamp(24px,3.4vw,32px)/1.2 var(--display);margin:8px 0 10px}
+.doc .pub h4{font:600 15px var(--sans);margin:34px 0 0}
+.doc .pub h4+.txt{margin-top:8px}
+.vid{margin:22px 0 0}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:12px}
+.vid figcaption{margin:8px 0 0;font:400 11px var(--mono);color:var(--mute)}
+.df{margin:16px 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.df img{display:block;margin:0 auto;max-width:100%;max-height:560px;width:auto;height:auto;cursor:zoom-in}
+.tw{overflow-x:auto;margin:16px 0 0}
+.tbl{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tbl caption{text-align:left;font:500 11px var(--mono);color:var(--mute);padding:0 0 8px;letter-spacing:.04em}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}
+.tbl th{font:500 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.tbl tr.hi td{background:var(--soft);color:var(--blue);font-weight:600}
+@media(max-width:620px){.dtabs button{padding:8px 6px}.doc-close{padding:6px 10px}}
+</style>
 </body>
 </html>
