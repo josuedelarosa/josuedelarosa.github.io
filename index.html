@@ -475,13 +475,31 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font:400 12px var(--
     <p class="au"><strong>Rodríguez J.</strong>, Moreno A., Martínez F.</p>
     <p class="ve">46th Annual International Conference of the IEEE EMBC · pp. 1–4 · doi:10.1109/EMBC53108.2024.10782894</p>
     <p class="txt">Fewer than 10% of lung nodules are malignant, so a balanced supervised classifier is unrealistic. This model learns only from benign nodules: an attention auto-encoder reconstructs them well, and nodules it reconstructs poorly are flagged as malignant.</p>
+    <div class="facts"><div class="fact"><b>93.2%</b><span>AUC with the MSE rule</span></div><div class="fact"><b>511</b><span>nodules from LIDC-IDRI</span></div><div class="fact"><b>&lt;10%</b><span>of nodules are malignant</span></div><div class="fact"><b>32²</b><span>pixel nodule patches</span></div></div>
+
+    <h4>The problem</h4>
+    <p class="txt">Lung cancer is the second most common cancer and causes about 1.8 million deaths a year (18% of all cancer deaths). Pulmonary nodules, seen on low-dose CT, are the main biomarker, but reading them is subjective: agreement between radiologists is only low to moderate (kappa of 0.51 between observers and 0.57 within the same observer). Most nodules are benign, and only about 10% turn out to be cancer, which produces many false positives.</p>
+    <p class="txt">Most computational methods are supervised and assume balanced classes, which does not match this reality. Semi-supervised and GAN-based alternatives exist, but some pick their classification threshold from the test set.</p>
+
+    <h4>The idea</h4>
+    <p class="txt">Instead of learning what a malignant nodule looks like, learn what a benign one looks like and treat everything else as an anomaly. Benign nodules are abundant and redundant, so a model trained only on them captures their texture and shape without being biased by the rare malignant class. No malignancy label is used during training.</p>
 
     <h4>Pipeline</h4>
     <figure class="df"><img data-zoom src="files/embc-fig1-pipeline.jpg" alt="Attention auto-encoder pipeline: channel and spatial attention modules, reconstruction of the nodule and the error distribution used to flag malignant nodules" width="1800" height="714" loading="lazy"></figure>
-    <p class="txt">The auto-encoder is trained only on benign nodule patches of 32 × 32 pixels. A convolutional block attention module (channel attention, then spatial attention) at every down- and up-sampling step helps it encode texture and shape. At test time, a malignant nodule reconstructs badly, and a threshold on the error flags it as an anomaly. The learned embeddings were also tested with an Isolation Forest and a one-class SVM.</p>
+    <p class="txt">An auto-encoder compresses a nodule patch to a 256-dimensional embedding and reconstructs it. At every down- and up-sampling step it has a convolutional block attention module (CBAM). Channel attention weights the feature channels by pooled statistics passed through a small MLP; spatial attention then re-weights each location from average- and max-pooled maps through a 5×5 convolution. Together they help the model encode the texture and geometry that matter. The encoder and decoder have three layers with [32, 16, 8] filters.</p>
 
-    <h4>Results on LIDC-IDRI</h4>
-    <p class="txt">511 nodules (those rated by at least three radiologists, above 3 mm, excluding the indeterminate class 3), with an 80/20 train-test split. Reconstruction error with MSE worked best, reaching 93.20% AUC; the one-class classifiers on embeddings reached about 72%.</p>
+    <h4>Flagging a malignant nodule</h4>
+    <p class="txt">Once trained on benign nodules, the model is used in two ways:</p>
+    <ul class="pts">
+      <li><b>Reconstruction error.</b> A malignant nodule reconstructs badly, especially in regions the model has not seen. Three error measures were tested (MSE, PSNR and SSIM); if the error passes a threshold τ (0.013, 16.92 and 0.411 respectively), the nodule is labelled malignant. It is a simple rule that never uses malignant examples to train.</li>
+      <li><b>Embedding classifiers.</b> The 256-dimensional embeddings were also fed to one-class models: an Isolation Forest (contamination 0.1) and a one-class SVM with an RBF kernel.</li>
+    </ul>
+
+    <h4>Data and setup</h4>
+    <p class="txt">The public LIDC-IDRI dataset has 1,018 low-dose CT scans, annotated by four radiologists with a malignancy score from 1 to 5. Nodules rated by at least three radiologists and larger than 3 mm were kept, using the median malignancy value. Class 3 was excluded as indeterminate; above 3 is malignant and below 3 is benign. That leaves 511 nodules, cropped to 32 × 32 patches and augmented with rotations and flips because the set is small. Evaluation used an 80/20 train-test split with accuracy, precision, sensitivity, F1 and AUC.</p>
+
+    <h4>Results</h4>
+    <p class="txt">Reconstruction error with MSE worked best, reaching 93.20% AUC and 96.5% precision. PSNR matched its AUC and SSIM came close, while the one-class classifiers on the embeddings were clearly weaker (about 72% AUC), probably because there is little data to train them.</p>
     <div class="tw"><table class="tbl"><caption>Table I · Ablation (%)</caption><thead><tr><th>Model</th><th>Acc</th><th>Prec</th><th>Sens</th><th>F1</th><th>AUC</th></tr></thead><tbody>
       <tr class="hi"><td>MSE-based</td><td>85.00</td><td>96.50</td><td>82.90</td><td>89.20</td><td>93.20</td></tr>
       <tr><td>PSNR-based</td><td>80.09</td><td>79.43</td><td>94.91</td><td>86.48</td><td>93.20</td></tr>
@@ -494,7 +512,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font:400 12px var(--
       <tr><td>Radiomics k-means</td><td>90.6</td><td>84.3</td><td>80.0</td><td>81.6</td></tr>
       <tr><td>Semi-supervised RF</td><td>91.3</td><td>90.1</td><td>97.2</td><td>96.4</td></tr>
       <tr class="hi"><td>Proposed approach (self-supervised)</td><td>85.0</td><td>96.5</td><td>82.9</td><td>93.20</td></tr></tbody></table></div>
-    <p class="credit">Figure 1 and the tables are from the author's version of the paper. © 2024 IEEE. Personal use of this material is permitted. Click the figure to enlarge.</p>
+    
+    <p class="txt">A t-SNE projection of the embeddings shows benign and malignant nodules falling in largely separate regions, which suggests the model learned benign morphology and isolates anomalous samples. Some benign nodules still sit close to the malignant ones.</p>
+    <figure class="df"><img data-zoom src="files/embc-fig2-tsne.jpg" alt="t-SNE of the nodule embeddings with benign nodules in blue and malignant in red, and examples of nodules next to their reconstructions" width="1028" height="560" loading="lazy"></figure>
+
+    <h4>How it compares</h4>
+    <p class="txt">Against supervised and other unsupervised methods (Table II), the self-supervised model reaches 93.20% AUC without ever seeing a malignant label, ahead of the radiomics k-means approach (81.6%) and close to the unsupervised MD-GAN (94.3%). A semi-supervised variant of the same embeddings, a random forest trained on labelled embeddings, reaches 96.4% AUC, above ADGAN (96.3%).</p>
+
+    <h4>Limits and next steps</h4>
+    <p class="txt">It was tested on a single dataset with 511 nodules, so the one-class classifiers in particular would benefit from more data. Future work will use larger datasets and models that learn from complete CT studies, so that anomaly detection can also help localise nodules.</p>
+    <div class="df pp"><a href="files/poster-embc-2024.pdf" target="_blank" rel="noopener" aria-label="Open the EMBC 2024 poster"><img src="files/poster-embc-thumb.jpg" alt="Thumbnail of the EMBC 2024 poster" width="255" height="360" loading="lazy"></a><p>The poster presented at EMBC 2024, Orlando, by A. Moreno.<br><a href="files/poster-embc-2024.pdf" target="_blank" rel="noopener">Open the poster (PDF) ↗</a></p></div>
+    <p class="credit">Figures 1 and 2 and the tables are from the author's version of the paper. © 2024 IEEE. Personal use of this material is permitted. Click the figure to enlarge.</p>
     <div class="btns"><a href="https://ieeexplore.ieee.org/abstract/document/10782894/" target="_blank" rel="noopener">IEEE Xplore ↗</a><a href="https://doi.org/10.1109/EMBC53108.2024.10782894" target="_blank" rel="noopener">DOI ↗</a><a href="files/embc-2024-anomaly-ssl-author-version.pdf" target="_blank" rel="noopener">PDF · author version</a><a href="files/poster-embc-2024.pdf" target="_blank" rel="noopener">Poster (PDF)</a></div>
     <p class="rel">Presented at: <a href="#t-embc">EMBC 2024, Orlando</a> <span>·</span> Extended in: <a href="#t-paris">Paris poster, 2024</a></p>
   </article>
@@ -678,6 +706,8 @@ if(pg&&mb){pg.classList.add('pre');
 .doc .wrap{max-width:820px}
 .doc .pub{padding:34px 0 40px;border-top:1px solid var(--line);scroll-margin-top:70px}.doc .pub:first-of-type{border-top:0;padding-top:4px}
 .doc .dh{font:400 clamp(24px,3.4vw,32px)/1.2 var(--display);margin:8px 0 10px}
+.pts{margin:10px 0 0;padding-left:18px;max-width:66ch;font-size:15px}.pts li{margin:6px 0}
+.pp{display:flex;gap:18px;align-items:center;margin-top:22px}.df.pp img{width:96px;margin:0;height:auto;max-height:none;cursor:pointer;border:1px solid var(--line);border-radius:4px}.pp p{margin:0;font-size:14px;color:var(--mute)}
 .doc .pub h4{font:600 15px var(--sans);margin:34px 0 0}
 .doc .pub h4+.txt{margin-top:8px}
 .vid{margin:22px 0 0}
