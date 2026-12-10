@@ -298,7 +298,7 @@ header nav a.on{color:var(--blue)}header nav a.on::after{transform:scaleX(1)}
 <div class="prog" id="prog"></div>
 <a class="skip" href="#papers">Skip to content</a>
 <header class="top"><div class="wrap">
-  <nav aria-label="Sections"><a href="#papers">Papers</a><a href="#projects">Projects</a><a href="#talks">Talks</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#papers">Papers</a><a href="#projects">Projects</a><a href="#talks">Talks</a><a href="#p-news">News</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
@@ -445,16 +445,17 @@ a.card:hover{text-decoration:none}
 </div></section>
 
 <style>
-#news .nlist{display:grid;gap:14px}
-#news .ncard{border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:8px;transition:border-color .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
-#news .ncard:hover{border-color:var(--blue);transform:translateY(-2px)}
-#news .ncard .when{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
-#news .ncard h3{font:400 24px/1.2 var(--display);margin:0;text-wrap:balance}
-#news .ncard p{margin:0;color:var(--mute);font-size:15px;line-height:1.6;max-width:70ch}
-#news .ncard .src{font:400 13px var(--mono)}
+#d-news .nlist{display:grid;gap:14px}
+#d-news .ncard{border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:8px;transition:border-color .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+#d-news .ncard:hover{border-color:var(--blue);transform:translateY(-2px)}
+#d-news .ncard .when{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
+#d-news .ncard h3{font:400 24px/1.2 var(--display);margin:0;text-wrap:balance}
+#d-news .ncard p{margin:0;color:var(--mute);font-size:15px;line-height:1.6;max-width:70ch}
+#d-news .ncard .src{font:400 13px var(--mono)}
 </style>
-<section id="news"><div class="wrap">
-  <div class="mhead"><span class="lab">In the press</span><h2>News</h2></div>
+<section class="doc" id="d-news" hidden role="dialog" aria-modal="true" aria-label="News">
+  <div class="doc-bar"><div class="wrap"><button class="doc-close" type="button">← Back</button><span class="lab">In the press</span><span class="esc lab">Esc to close</span></div></div>
+  <div class="wrap" style="padding-top:36px;padding-bottom:72px"><h2>News</h2>
   <div class="nlist">
     <article class="ncard">
       <span class="when">2024 · Hackday · INDRA</span>
@@ -469,7 +470,8 @@ a.card:hover{text-decoration:none}
       <p class="src"><a href="https://comunicaciones.uis.edu.co/estudiantes-de-ingenieria-de-sistemas-uis-ganadores-del-hackathon-metropolitana-organizada-por-el-amb/" target="_blank" rel="noopener">UIS Communications ↗</a></p>
     </article>
   </div>
-</div></section>
+</div>
+</section>
 
 <style>
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -690,7 +692,7 @@ items.forEach(function(it){function on(){hl(it.dataset.pin)}function off(){hl(nu
 </script>
 <script>
 (function(){
-var map={'p-sci-data':['d-sci',null],'p-sci-video':['d-sci','s-video'],'p-embc':['d-embc',null]},open=null,last=null;
+var map={'p-sci-data':['d-sci',null],'p-sci-video':['d-sci','s-video'],'p-embc':['d-embc',null],'p-news':['d-news',null]},open=null,last=null;
 function openDoc(id,push){var d=map[id]&&document.getElementById(map[id][0]);if(!d)return;if(open)closeDoc(true);last=document.activeElement;
  d.hidden=false;d.scrollTop=0;document.body.style.overflow='hidden';open=d;
  requestAnimationFrame(function(){d.classList.add('in');d.querySelector('.doc-close').focus({preventScroll:true})});
@@ -770,7 +772,7 @@ var tg=[];
 });
 $('.pcard').forEach(function(c){tg.push(c);$('.tags span',c).forEach(function(s,k){s.style.setProperty('--k',k)})});
 $('#talks .tgrid .item').forEach(function(c){tg.push(c)});
-$('#news .ncard').forEach(function(c){tg.push(c)});
+$('#d-news .ncard').forEach(function(c){tg.push(c)});
 $('#contact .cright .blk').forEach(function(c){tg.push(c)});
 $('#contact .lk a').forEach(function(c){tg.push(c)});
 $('#projects .pshot, #projects .pinfo').forEach(function(c){tg.push(c)});
