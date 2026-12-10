@@ -298,7 +298,7 @@ header nav a.on{color:var(--blue)}header nav a.on::after{transform:scaleX(1)}
 <div class="prog" id="prog"></div>
 <a class="skip" href="#papers">Skip to content</a>
 <header class="top"><div class="wrap">
-  <nav aria-label="Sections"><a href="#papers">Papers</a><a href="#projects">Projects</a><a href="#talks">Talks</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#papers">Papers</a><a href="#projects">Projects</a><a href="#talks">Talks</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
@@ -442,6 +442,27 @@ a.card:hover{text-decoration:none}
     <li class="item" id="t-limno" data-pin="rio"><span class="when">Oct 2025<svg class="fl" role="img" aria-label="Colombia"><use href="#co"/></svg></span><div><h3>AI for Functional Diversity Analysis of Fish Using Computer Vision and Imageomics</h3><p>I Congreso Colombiano de Limnología and X Seminario de Limnología, Rionegro</p></div></li>
     <li class="item" id="t-paris" data-pin="par"><span class="when">Nov 2024<svg class="fl" role="img" aria-label="France"><use href="#fr"/></svg></span><div><a class="thumb" href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener" aria-label="Open the poster PDF"><img src="files/poster-ct-nodules-thumb.jpg" alt="Thumbnail of the poster" loading="lazy"></a><h3>An Anomaly Weakly Supervised Representation to Classify CT Nodules</h3><p>Engineering for Health, Institut Polytechnique de Paris, France · Poster presented by A. Moreno</p><p>Moreno A., <strong>Rodríguez J.</strong>, Rueda A., Manzanera A., Martínez F.</p><a class="go" href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener">Poster (PDF) ↗</a> <a class="go" href="#p-embc" style="margin-left:12px">Builds on the EMBC 2024 paper</a></div></li><li class="item" id="t-embc" data-pin="orl"><span class="when">Jul 2024<svg class="fl" role="img" aria-label="United States"><use href="#us"/></svg></span><div><a class="thumb" href="files/poster-embc-2024.pdf" target="_blank" rel="noopener" aria-label="Open the poster PDF"><img src="files/poster-embc-thumb.jpg" alt="Thumbnail of the EMBC 2024 poster" loading="lazy"></a><h3>An Anomaly Self-Supervised Representation to Classify Malignant Lung Nodules</h3><p>46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), Orlando, Florida, USA · Poster presented by A. Moreno</p><p><strong>Rodríguez J.</strong>, Moreno A., Martínez F.</p><a class="go" href="files/poster-embc-2024.pdf" target="_blank" rel="noopener">Poster (PDF) ↗</a> <a class="go" href="#p-embc" style="margin-left:12px">Read the paper →</a></div></li>
   </ul></div>
+</div></section>
+
+<style>
+#news .nlist{display:grid;gap:14px}
+#news .ncard{border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:8px;transition:border-color .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+#news .ncard:hover{border-color:var(--blue);transform:translateY(-2px)}
+#news .ncard .when{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
+#news .ncard h3{font:400 24px/1.2 var(--display);margin:0;text-wrap:balance}
+#news .ncard p{margin:0;color:var(--mute);font-size:15px;line-height:1.6;max-width:70ch}
+#news .ncard .src{font:400 13px var(--mono)}
+</style>
+<section id="news"><div class="wrap">
+  <div class="mhead"><span class="lab">In the press</span><h2>News</h2></div>
+  <div class="nlist">
+    <article class="ncard">
+      <span class="when">2024 · Hackday · INDRA</span>
+      <h3>Team SOMA places first in two challenges at Hackday 2024</h3>
+      <p>Universidad Industrial de Santander students from the School of Systems and Computer Engineering took first places in challenges 1 and 2 of Hackday 2024, “Transformando el futuro”, an international technology competition promoted by INDRA. Team SOMA: Carlos Andrés Gutiérrez Benavides, David Santiago Morantes Duarte, Gysselis Vásquez Garcés, Josué Fernando Rodríguez De la Rosa and Oscar Andrés Ramírez Serna.</p>
+      <p class="src"><a href="https://comunicaciones.uis.edu.co/destacada-participacion-de-estudiantes-uis-en-competencia-de-tecnologia-hackday-2024/" target="_blank" rel="noopener">UIS Communications ↗</a></p>
+    </article>
+  </div>
 </div></section>
 
 <style>
@@ -737,12 +758,13 @@ if(hero){
 }
 /* sections */
 var tg=[];
-['#papers','#projects','#talks','#contact'].forEach(function(id){var sec=$(id)[0];if(!sec)return;
+['#papers','#projects','#talks','#news','#contact'].forEach(function(id){var sec=$(id)[0];if(!sec)return;
   $('.lab',sec).slice(0,1).forEach(function(l){tg.push(l)});
   $('h2',sec).forEach(function(h){if(h.offsetParent===null&&!h.closest('.mhead'))return;h.classList.add('h2l');tg.push(h)});
 });
 $('.pcard').forEach(function(c){tg.push(c);$('.tags span',c).forEach(function(s,k){s.style.setProperty('--k',k)})});
 $('#talks .tgrid .item').forEach(function(c){tg.push(c)});
+$('#news .ncard').forEach(function(c){tg.push(c)});
 $('#contact .cright .blk').forEach(function(c){tg.push(c)});
 $('#contact .lk a').forEach(function(c){tg.push(c)});
 $('#projects .pshot, #projects .pinfo').forEach(function(c){tg.push(c)});
