@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://josuedelarosa.github.io/sitemap.xml
