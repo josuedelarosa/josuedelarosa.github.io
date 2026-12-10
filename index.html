@@ -361,7 +361,7 @@ a.card:hover{text-decoration:none}
     <li class="item" id="t-imageomics" data-pin="col"><span class="when">Apr 2026<svg class="fl" role="img" aria-label="United States"><use href="#us"/></svg></span><div><h3>CaVFish-MORPH: A Deep Learning Pipeline and Database for Automated Morphometrics of Neotropical Freshwater Fishes</h3><p>First Imageomics Conference and Designing for Discovery: Shaping Imageomics Tools for Biologists Workshop, Columbus, Ohio, USA</p></div></li>
     <li class="item" id="t-brasil" data-pin="foz"><span class="when">Mar 2026<svg class="fl" role="img" aria-label="Brazil"><use href="#br"/></svg></span><div><h3>From manual to automated: Can AI replace morphometric trait extraction in fish images? A CaVFish case study</h3><p>XXXVI Congresso Brasileiro de Zoologia and III Conferência da Zoologia na Indústria, Foz do Iguaçu</p></div></li>
     <li class="item" id="t-limno" data-pin="rio"><span class="when">Oct 2025<svg class="fl" role="img" aria-label="Colombia"><use href="#co"/></svg></span><div><h3>AI for Functional Diversity Analysis of Fish Using Computer Vision and Imageomics</h3><p>I Congreso Colombiano de Limnología and X Seminario de Limnología, Rionegro</p></div></li>
-    <li class="item" id="t-paris" data-pin="par"><span class="when">Nov 2024<svg class="fl" role="img" aria-label="France"><use href="#fr"/></svg></span><div><a class="thumb" href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener" aria-label="Open the poster PDF"><img src="files/poster-ct-nodules-thumb.jpg" alt="Thumbnail of the poster" loading="lazy"></a><h3>An Anomaly Weakly Supervised Representation to Classify CT Nodules</h3><p>Engineering for Health, Institut Polytechnique de Paris, France · Poster presented by A. Moreno</p><p>Moreno A., <strong>Rodríguez J.</strong>, Rueda A., Manzanera A., Martínez F.</p><a class="go" href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener">Poster (PDF) ↗</a> <a class="go" href="#p-embc" style="margin-left:12px">Builds on the EMBC 2024 paper</a></div></li>
+    <li class="item" id="t-paris" data-pin="par"><span class="when">Nov 2024<svg class="fl" role="img" aria-label="France"><use href="#fr"/></svg></span><div><a class="thumb" href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener" aria-label="Open the poster PDF"><img src="files/poster-ct-nodules-thumb.jpg" alt="Thumbnail of the poster" loading="lazy"></a><h3>An Anomaly Weakly Supervised Representation to Classify CT Nodules</h3><p>Engineering for Health, Institut Polytechnique de Paris, France · Poster presented by A. Moreno</p><p>Moreno A., <strong>Rodríguez J.</strong>, Rueda A., Manzanera A., Martínez F.</p><a class="go" href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener">Poster (PDF) ↗</a> <a class="go" href="#p-embc" style="margin-left:12px">Builds on the EMBC 2024 paper</a></div></li><li class="item" id="t-embc" data-pin="orl"><span class="when">Jul 2024<svg class="fl" role="img" aria-label="United States"><use href="#us"/></svg></span><div><h3>An Anomaly Self-Supervised Representation to Classify Malignant Lung Nodules</h3><p>46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), Orlando, Florida, USA · Presented by A. Moreno</p><p><strong>Rodríguez J.</strong>, Moreno A., Martínez F.</p><a class="go" href="#p-embc">Read the paper →</a></div></li>
   </ul></div>
 </div></section>
 
@@ -469,7 +469,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font:400 12px var(--
     <div class="panel"><div class="chart" data-chart="embc"></div></div>
     <p class="credit">Charts redraw values from Tables I and II of the paper (LIDC-IDRI, 511 nodules).</p>
     <div class="btns"><a href="https://ieeexplore.ieee.org/abstract/document/10782894/" target="_blank" rel="noopener">Article (IEEE) ↗</a><a href="https://doi.org/10.1109/EMBC53108.2024.10782894" target="_blank" rel="noopener">DOI ↗</a><a href="files/poster-ct-nodules-ip-paris-2024.pdf" target="_blank" rel="noopener">Follow-up poster (PDF)</a></div>
-    <p class="rel">Extended in: <a href="#t-paris">Paris poster, 2024</a></p>
+    <p class="rel">Presented at: <a href="#t-embc">EMBC 2024, Orlando</a> <span>·</span> Extended in: <a href="#t-paris">Paris poster, 2024</a></p>
   </article></div>
 </section>
 <div id="lb" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
@@ -529,7 +529,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font:400 12px var(--
 <script>
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var PTS={"buc": ["339.4", "367.4"], "par": ["862.5", "78.5"], "col": ["270.8", "139.2"], "foz": ["468.1", "594.0"], "rio": ["323.8", "374.1"], "val": ["338.5", "344.2"]};
+var PTS={"buc": ["339.4", "367.4"], "par": ["862.5", "78.5"], "col": ["270.8", "139.2"], "foz": ["468.1", "594.0"], "rio": ["323.8", "374.1"], "val": ["338.5", "344.2"], "orl": ["282.1", "218.6"]};
 /* progress bar */
 var prog=document.getElementById('prog');
 function pg(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
@@ -561,12 +561,12 @@ var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInte
 /* map */
 var NS='http://www.w3.org/2000/svg',arcs=document.getElementById('arcs'),pinsG=document.getElementById('pins'),home=PTS.buc,A={},PN={};
 function mk(t,at,par){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);(par||pinsG).appendChild(e);return e}
-['par','col','foz'].forEach(function(k){var p=PTS[k],mx=(home[0]*1+p[0]*1)/2,my=(home[1]*1+p[1]*1)/2,lift=Math.max(60,Math.abs(p[0]-home[0])*.32);
+['par','col','foz','orl'].forEach(function(k){var p=PTS[k],mx=(home[0]*1+p[0]*1)/2,my=(home[1]*1+p[1]*1)/2,lift=Math.max(60,Math.abs(p[0]-home[0])*.32);
  var dd='M'+home[0]+','+home[1]+' Q'+mx+','+(my-lift)+' '+p[0]+','+p[1];var a=mk('path',{class:'arc',d:dd},arcs);A[k]=a;a._d=dd;
  var L=a.getTotalLength();a.style.strokeDasharray=L;a.style.strokeDashoffset=L;a._L=L});
 function pin(k,label,anchor,dx,dy,cls){var g=mk('g',{class:'pin '+(cls||'')}),p=PTS[k];mk('circle',{class:'ring',cx:p[0],cy:p[1],r:14},g);mk('circle',{class:'d',cx:p[0],cy:p[1],r:7},g);
  if(label){var t=mk('text',{x:+p[0]+dx,y:+p[1]+dy,'text-anchor':anchor},g);t.textContent=label}PN[k]=g;return g}
-pin('par','Paris','end',-16,-12);pin('col','Columbus','start',16,-10);pin('foz','Foz do Iguaçu','start',16,8);
+pin('par','Paris','end',-16,-12);pin('col','Columbus','start',16,-10);pin('orl','Orlando','start',16,10);pin('foz','Foz do Iguaçu','start',16,8);
 pin('val',null);pin('rio',null);
 var hg=pin('buc','Colombia','end',-18,8,'home');
 function hl(k){Object.keys(PN).forEach(function(j){PN[j].classList.toggle('hl',j===k)});Object.keys(A).forEach(function(j){A[j].classList.toggle('hl',j===k)});
